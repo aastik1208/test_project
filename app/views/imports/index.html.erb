@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <div class="d flex justify-content-between align-items-center mb-3">
+    <h1>Imports History</h1>
+
+    <%= link_to "New Import", new_import_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if @imports.empty? %>
+    <div class="alert alert-info" role="alert">
+      No imports have been made yet.    
+    </div>
+  <% else %>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+          <tr>  
+            <th>File Name</th>
+            <th>Status</th>
+            <th>Total Records</th>
+            <th>Failed Records</th>
+            <th>Duplicate Records</th>
+            <th>Uploaded At</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @imports.each do |import| %>
+            <tr>
+              <td><%= import.filename %></td>
+              <td><%= import.status %></td>
+              <td><%= import.total_records %></td>
+              <td><%= import.failed_records %></td>
+              <td><%= import.duplicate_records %></td>
+              <td><%= import.created_at.strftime("%Y-%m-%d %H:%M:%S") %></td>
+              <td><%= link_to "View", import_path(import), class: "btn btn-sm btn-info" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+<div class="pagination">
+  <%= paginate @imports %>
+</div>
+  

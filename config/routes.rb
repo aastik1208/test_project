@@ -3,7 +3,12 @@ require "sidekiq/web"
 Rails.application.routes.draw do
   mount Sidekiq::Web => "/sidekiq"
 
-  resources :imports, only: %i[new create show]
+  resources :imports, only: %i[index new create show] do
+    member do
+      get :download_errors
+      get :errors
+    end
+  end
   
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

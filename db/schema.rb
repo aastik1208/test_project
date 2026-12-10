@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_211107) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_213907) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -67,6 +67,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_211107) do
     t.jsonb "error_messages", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "error_type", default: "validation_error", null: false
+    t.index ["error_type"], name: "index_import_errors_on_error_type"
     t.index ["import_id", "row_number"], name: "index_import_errors_on_import_id_and_row_number"
     t.index ["import_id"], name: "index_import_errors_on_import_id"
   end
