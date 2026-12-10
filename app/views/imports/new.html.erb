@@ -1,0 +1,32 @@
+<div class='container mt-5'>
+  <div class='row justify-content-center'>
+    <div class='col-md-8'>
+      <div class='card shadow-sm'>
+        <div class='card-body'>
+          <h2 class='card-title mb-4'>Import Employees</h2>
+
+          <% if @errors.present? %>
+            <div class="alert alert-danger">
+              <ul class="mb-0">
+                <% @errors.each do |error| %>
+                  <li><%= error %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <%= form_with model: @import, url: imports_path, local: true, html: { multipart: true } do |form| %>
+            <div class="mb-3">
+              <%= form.label :file, "Employee CSV File" %>
+              <%= form.file_field :file, accept: ".csv, text/csv", class: "form-control", required: true %>
+
+              <div class="form-text"> Upload a UTF-8 CSV file up to 10MB.</div>
+            </div>
+
+            <%= form.submit "Upload CSV", class: "btn btn-primary" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
